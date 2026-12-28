@@ -1,0 +1,16 @@
+Projeto Semantrix — fonte e recorte de dados
+
+Fonte oficial: Consumer Complaint Database, Consumer Financial Protection Bureau (CFPB).
+Página institucional: https://www.consumerfinance.gov/data-research/consumer-complaints/
+Documentação dos campos: https://cfpb.github.io/api/ccdb/fields.html
+Arquivo oficial baixado: https://files.consumerfinance.gov/ccdb/complaints.csv.zip
+
+Recorte entregue: primeiras 30.000 linhas do arquivo oficial baixado em 23/09/2026, preservando os campos públicos originais e codificação UTF-8 com BOM.
+
+Variável-alvo da regressão linear: response_delay_days, calculada como a diferença entre Date sent to company e Date received. Valores negativos, quando existentes por inconsistência de registro, são limitados a zero.
+
+Proxy operacional: risk_proxy_non_timely = 1 quando Timely response? é No. Esse proxy não mede reincidência. A base não contém identificador longitudinal de cliente/caso nem histórico de novos contatos; portanto, o notebook não afirma causalidade nem reincidência observada.
+
+Privacidade: o recorte não inclui nome, telefone ou endereço. O ZIP code foi preservado como campo original público, mas não é usado como variável individual no modelo; no notebook, é convertido apenas em indicador de presença.
+
+Limitações: o recorte não é uma amostra aleatória formal; a base representa reclamações submetidas ao CFPB e não todos os atendimentos. As conclusões são exploratórias e devem ser validadas com dados internos anonimizados antes de qualquer uso operacional.
